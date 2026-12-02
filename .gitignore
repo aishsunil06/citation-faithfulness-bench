@@ -1,15 +1,15 @@
-
-!runs/labels.jsonl
-# Human labels are the expensive, irreplaceable artifact of this project.
-# Run outputs are regenerable; labels are NOT (see note below).
-# They are committed on purpose. Judge labels are cheap to regenerate but live
-# in the same file, which is the tradeoff for keeping them comparable.
+__pycache__/
 *.py[cod]
-*.pyc
-.env
 .pytest_cache/
 .venv/
-__pycache__/
+venv/
+.env
+
+# Run outputs are regenerable; labels are NOT (see note below).
 runs/answers.jsonl
 runs/report.md
-venv/
+
+# Human labels are the expensive, irreplaceable artifact of this project.
+# They are committed on purpose. Judge labels are cheap to regenerate but live
+# in the same file, which is the tradeoff for keeping them comparable.
+!runs/labels.jsonl
