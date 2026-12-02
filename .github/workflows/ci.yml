@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      # The core is pure standard library, so it should hold across the
+      # supported range rather than on one interpreter.
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  dataset-integrity:
+    # The benchmark is only meaningful if its corpus and questions stay
+    # consistent with each other. `cfbench validate` is the check the repo
+    # already has; this runs it on every change so a bad edit to the data is
+    # caught here rather than during a run.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Validate the real corpus
+        run: |
+          python -m cfbench validate \
+            --questions data/questions.real.jsonl \
+            --corpus data/corpus.real.jsonl
